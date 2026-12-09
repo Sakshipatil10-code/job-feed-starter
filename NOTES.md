@@ -1,0 +1,5 @@
+- City normalization had case sensitivity issues, `min_years` was picking the last number instead of the smallest year, and duplicate posts with different casing or URL query params were not getting filtered out.
+- Fixed `normalize_city` and `dedupe` by converting strings to lowercase and stripping extra URL query parameters, and updated `min_years` to return the minimum number.
+- Added the `search()` function in `jobfeed/feed.py` sorted newest-first using `posted_on`, and created a `/jobs` endpoint in `app.py`.
+- Used Python's built-in `wsgiref` server instead of Flask because `pip install flask` kept timing out on my network.
+- Skipped building the frontend UI and cloud deployment so I could focus on getting the backend working properly within the time limit.
